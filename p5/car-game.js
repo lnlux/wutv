@@ -1,6 +1,6 @@
 let game = {
         isPaused: false,
-        isAlive: true,
+        iswAlive: true,
         score:0,
         money:0,
 
@@ -38,7 +38,7 @@ let game = {
 };
 
 let road = {
-    width: 150,
+    width: 225,
     
     line: {
         x:0
@@ -83,14 +83,19 @@ let player = {
     },
 
     
-    leftLane() {
+    lane0() {
         this.transform.lane = 0;
-        this.transform.y = game.centerY-road.width/2;
+        this.transform.y = game.centerY-2*road.width/3
+    },
+
+    lane1() {
+        this.transform.lane = 1;
+        this.transform.y = game.centerY;
     },
     
-    rightLane() {
-        this.transform.lane = 1;
-        this.transform.y = game.centerY+road.width/2;
+    lane2() {
+        this.transform.lane = 2;
+        this.transform.y = game.centerY+2*road.width/3
     }
 };
 
@@ -116,22 +121,31 @@ let enemy = {
         isBraking:0
     },
 
-    leftLane() {
-        game.debug.enemyLane = "Left";  //debug info
+    lane0() {
+        //game.debug.enemyLane = "Left";  //debug info
         this.transform.lane = 0;
         
-        this.transform.y = game.centerY-road.width/2;
+        this.transform.y = game.centerY-2*road.width/3
 
-        if(game.debug.autoLane && game.debug.enabled){player.rightLane();}
+        if(game.debug.autoLane && game.debug.enabled){player.lane1;}
     },
 
-    rightLane() {
-        game.debug.enemyLane = "Right";  //debug info
+    lane1() {
+        //game.debug.enemyLane = "Right";  //debug info
         this.transform.lane = 1;
     
-        this.transform.y = game.centerY+road.width/2;
+        this.transform.y = game.centerY;
 
-        if(game.debug.autoLane && game.debug.enabled){player.leftLane();}
+        if(game.debug.autoLane && game.debug.enabled){player.lane2;}
+    },
+
+    lane2() {
+        //game.debug.enemyLane = "Right";  //debug info
+        this.transform.lane = 2;
+    
+        this.transform.y = game.centerY+2*road.width/3
+
+        if(game.debug.autoLane && game.debug.enabled){player.lane1;}
     }
 };
 
@@ -157,22 +171,31 @@ let enemy2 = {
         isBraking:0
     },
 
-    leftLane() {
-        game.debug.enemyLane = "Left";  //debug info
+    lane0() {
+        //game.debug.enemyLane = "Left";  //debug info
         this.transform.lane = 0;
         
-        this.transform.y = game.centerY-road.width/2;
+        this.transform.y = game.centerY-2*road.width/3
 
-        if(game.debug.autoLane && game.debug.enabled){player.rightLane();}
+        if(game.debug.autoLane && game.debug.enabled){player.lane1;}
     },
 
-    rightLane() {
-        game.debug.enemyLane = "Right";  //debug info
+    lane1() {
+        //game.debug.enemyLane = "Right";  //debug info
         this.transform.lane = 1;
     
-        this.transform.y = game.centerY+road.width/2;
+        this.transform.y = game.centerY;
 
-        if(game.debug.autoLane && game.debug.enabled){player.leftLane();}
+        if(game.debug.autoLane && game.debug.enabled){player.lane2;}
+    },
+
+    lane2() {
+        //game.debug.enemyLane = "Right";  //debug info
+        this.transform.lane = 2;
+    
+        this.transform.y = game.centerY+2*road.width/3
+
+        if(game.debug.autoLane && game.debug.enabled){player.lane1;}
     }
 };
 
@@ -198,22 +221,31 @@ let enemy3 = {
         isBraking:0
     },
 
-    leftLane() {
-        game.debug.enemyLane = "Left";  //debug info
+    lane0() {
+        //game.debug.enemyLane = "Left";  //debug info
         this.transform.lane = 0;
         
-        this.transform.y = game.centerY-road.width/2;
+        this.transform.y = game.centerY-2*road.width/3
 
-        if(game.debug.autoLane && game.debug.enabled){player.rightLane();}
+        if(game.debug.autoLane && game.debug.enabled){player.lane1;}
     },
 
-    rightLane() {
-        game.debug.enemyLane = "Right";  //debug info
+    lane1() {
+        //game.debug.enemyLane = "Right";  //debug info
         this.transform.lane = 1;
     
-        this.transform.y = game.centerY+road.width/2;
+        this.transform.y = game.centerY;
 
-        if(game.debug.autoLane && game.debug.enabled){player.leftLane();}
+        if(game.debug.autoLane && game.debug.enabled){player.lane2;}
+    },
+
+    lane2() {
+        //game.debug.enemyLane = "Right";  //debug info
+        this.transform.lane = 2;
+    
+        this.transform.y = game.centerY+2*road.width/3
+
+        if(game.debug.autoLane && game.debug.enabled){player.lane1;}
     }
 };
 
@@ -277,10 +309,10 @@ function setup(){
     enemy2.transform.y = game.centerY;
     enemy3.transform.y = game.centerY;
 
-    player.rightLane();
-    enemy.leftLane();
-    enemy2.leftLane();
-    enemy3.leftLane();
+    player.lane0();
+    enemy.lane1();
+    enemy2.lane2();
+    enemy3.lane0();
 }
 
 
@@ -299,10 +331,10 @@ function reset(){
     road.line.x=0;
 
     player.transform.x=50;
-    player.rightLane();
-    enemy.leftLane();
-    enemy2.leftLane();
-    enemy3.leftLane();
+    player.lane0();
+    enemy.lane1();
+    enemy2.lane2();
+    enemy3.lane0();
 
     player.movement.speed=0;
     player.engine.rpm=0;
@@ -330,10 +362,34 @@ function keyPressed(){
     //Change Lanes
     if(game.isAlive===true && game.isPaused===false){
         if(key === "w" || key === "W"){
-            player.leftLane();
-        }
+
+            switch(player.transform.lane){
+                case 0:
+
+                    break;
+                case 1:
+                    player.lane0();
+                    break;
+                case 2:
+                    player.lane1();
+                    break;
+            }
+            
+        }   
         if(key === "s" || key === "S"){
-            player.rightLane();
+            
+            switch(player.transform.lane){
+                case 0:
+                    player.lane1();
+                    break;
+                case 1:
+                    player.lane2();
+                    break;
+                case 2:
+                    
+                    break;
+            }
+
         }   
     }
 
@@ -380,7 +436,7 @@ function draw(){
     }
 
     if(player.movement.currentAction === "brake"){
-        player.engine.rpm = constrain(player.engine.rpm-player.engine.power*2,0,player.engine.maxRpm);    
+        player.engine.rpm = constrain(player.engine.rpm-player.engine.power*5,0,player.engine.maxRpm);    
     }
 
     if(player.movement.currentAction === "handbrake"){
@@ -516,10 +572,22 @@ function draw(){
 
             enemy.transform.x = width*2;
 
-            if(random(0, 1) <= 0.5){
-                enemy.leftLane();
-            } else{
-                enemy.rightLane();
+            //if(random(0, 1) <= 0.5){
+            //    enemy.leftLane();
+            //} else{
+            //    enemy.rightLane();
+            //}
+
+            switch(floor(random(0,3))){
+                case 0:
+                    enemy.lane0();
+                    break;
+                case 1:
+                    enemy.lane1();
+                    break;
+                case 2:
+                    enemy.lane2();
+                    break;
             }
         }
 
@@ -529,10 +597,22 @@ function draw(){
 
             enemy2.transform.x = width*2;
 
-            if(random(0, 1) <= 0.5){
-                enemy2.leftLane();
-            } else{
-                enemy2.rightLane();
+            //if(random(0, 1) <= 0.5){
+            //    enemy2.leftLane();
+            //} else{
+            //    enemy2.rightLane();
+            //}
+
+            switch(floor(random(0,3))){
+                case 0:
+                    enemy2.lane0();
+                    break;
+                case 1:
+                    enemy2.lane1();
+                    break;
+                case 2:
+                    enemy2.lane2();
+                    break;
             }
         }
 
@@ -542,10 +622,22 @@ function draw(){
 
             enemy3.transform.x = width*2;
 
-            if(random(0, 1) <= 0.5){
-                enemy3.leftLane();
-            } else{
-                enemy3.rightLane();
+            //if(random(0, 1) <= 0.5){
+            //    enemy3.leftLane();
+            //} else{
+            //    enemy3.rightLane();
+            //}
+
+            switch(floor(random(0,3))){
+                case 0:
+                    enemy3.lane0();
+                    break;
+                case 1:
+                    enemy3.lane1();
+                    break;
+                case 2:
+                    enemy3.lane2();
+                    break;
             }
         }
 
@@ -592,13 +684,26 @@ function draw(){
     stroke(255,255,255);
     strokeWeight(2);
 
-    line(road.line.x    - 1*(width/4)   +game.camera.xOffset           ,game.centerY,          road.line.x-2*(width/4)  +game.camera.xOffset   ,game.centerY);
+    //lINE lane 1/2
+
+    line(road.line.x    - 1*(width/4)   +game.camera.xOffset           ,game.centerY + road.width/3,          road.line.x-2*(width/4)  +game.camera.xOffset   ,game.centerY + road.width/3);
     
-    line(road.line.x     +game.camera.xOffset    ,game.centerY,          road.line.x+(width/4    +game.camera.xOffset)   ,game.centerY);
+    line(road.line.x     +game.camera.xOffset    ,game.centerY + road.width/3,          road.line.x+(width/4    +game.camera.xOffset)   ,game.centerY + road.width/3);
 
-    line(road.line.x    + 2*(width/4)    +game.camera.xOffset           ,game.centerY,          road.line.x+3*(width/4)  +game.camera.xOffset   ,game.centerY);
+    line(road.line.x    + 2*(width/4)    +game.camera.xOffset           ,game.centerY + road.width/3,          road.line.x+3*(width/4)  +game.camera.xOffset   ,game.centerY + road.width/3);
 
-    line(road.line.x    + 4*(width/4)    +game.camera.xOffset           ,game.centerY,          road.line.x+5*(width/4)  +game.camera.xOffset   ,game.centerY);
+    line(road.line.x    + 4*(width/4)    +game.camera.xOffset           ,game.centerY + road.width/3,          road.line.x+5*(width/4)  +game.camera.xOffset   ,game.centerY + road.width/3);
+
+
+    //LINE Lane 2/3
+
+    line(road.line.x    - 1*(width/4)   +game.camera.xOffset           ,game.centerY - road.width/3,          road.line.x-2*(width/4)  +game.camera.xOffset   ,game.centerY - road.width/3);
+    
+    line(road.line.x     +game.camera.xOffset    ,game.centerY - road.width/3,          road.line.x+(width/4    +game.camera.xOffset)   ,game.centerY - road.width/3);
+
+    line(road.line.x    + 2*(width/4)    +game.camera.xOffset           ,game.centerY - road.width/3,          road.line.x+3*(width/4)  +game.camera.xOffset   ,game.centerY - road.width/3);
+
+    line(road.line.x    + 4*(width/4)    +game.camera.xOffset           ,game.centerY - road.width/3,          road.line.x+5*(width/4)  +game.camera.xOffset   ,game.centerY - road.width/3);
     noStroke();
 
     // Player
