@@ -436,11 +436,11 @@ function draw(){
         //Enemy 1
         if (
             player.transform.lane === enemy.transform.lane &&
-            game.distanceToEnemy < 1000 &&
+            game.distanceToEnemy < 1500 &&
             enemy.transform.x > player.transform.x
         ) {
             enemy.movement.isBraking = 1;
-            enemy.movement.speed *= 0.98;
+            enemy.movement.speed *= 0.99;
         } else {
             enemy.movement.isBraking = 0;
             }
@@ -451,8 +451,8 @@ function draw(){
 
         //Enemy2
         if (
-            player.transform.lane === enemy.transform.lane &&
-            game.distanceToEnemy2 < 1000 &&
+            player.transform.lane === enemy2.transform.lane &&
+            game.distanceToEnemy2 < 1500 &&
             enemy2.transform.x > player.transform.x
         ) {
             enemy2.movement.isBraking = 1;
@@ -467,12 +467,12 @@ function draw(){
 
         //Enemy3
         if (
-            player.transform.lane === enemy.transform.lane &&
-            game.distanceToEnemy3 < 1000 &&
+            player.transform.lane === enemy3.transform.lane &&
+            game.distanceToEnemy3 < 1500 &&
             enemy3.transform.x > player.transform.x
         ) {
             enemy3.movement.isBraking = 1;
-            enemy3.movement.speed *= 0.98;
+            enemy3.movement.speed *= 0.97;
         } else {
             enemy3.movement.isBraking = 0;
         }
@@ -589,11 +589,11 @@ function draw(){
     rect(0,game.centerY-road.width,width,road.width*2);
 
     //Road Line 
-    stroke(255);
+    stroke(255,255,255);
     strokeWeight(2);
 
     line(road.line.x    - 1*(width/4)   +game.camera.xOffset           ,game.centerY,          road.line.x-2*(width/4)  +game.camera.xOffset   ,game.centerY);
-
+    
     line(road.line.x     +game.camera.xOffset    ,game.centerY,          road.line.x+(width/4    +game.camera.xOffset)   ,game.centerY);
 
     line(road.line.x    + 2*(width/4)    +game.camera.xOffset           ,game.centerY,          road.line.x+3*(width/4)  +game.camera.xOffset   ,game.centerY);
