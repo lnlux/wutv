@@ -1,6 +1,6 @@
 let game = {
         isPaused: false,
-        iswAlive: true,
+        isAlive: true,
         score:0,
         money:0,
 
