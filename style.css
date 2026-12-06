@@ -74,7 +74,7 @@ header:hover{
     /*background: linear-gradient(rgba(56, 19, 47, 1) 0%,rgba(56,54,60,0.8) 90%, rgba(56,54,60,0.0) 100%);*/
     background-color: rgb(12, 12, 12,0.99);
 
-    backdrop-filter: blur(10rem);
+    backdrop-filter: blur(1rem);
 
     
 
@@ -112,6 +112,7 @@ header:hover .navbar .navbar-item{
     opacity: 1;
 }
 
+
 .navbar{
     display: flex;
 
@@ -140,10 +141,11 @@ header:hover .navbar .navbar-item{
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 1.5rem;
+    min-height: 3rem;
+    max-height: 5rem;
     min-width: 3rem;
 
-    padding: 1rem;
+    padding: 2rem;
     padding-top:0.5rem;
     padding-bottom: 0.5rem;
 
@@ -390,4 +392,96 @@ footer{
 
 .meme-quote{
     font-family: "Comic Sans MS", "Comic Sans", cursive;
+}
+
+@media screen and (max-width:800px) {
+    body{
+        
+    }
+
+    header{
+        display: flex;
+        flex-direction: column;
+        padding: 2rem;
+        
+        backdrop-filter: none;
+        
+        position: relative;
+        
+
+    
+    }
+    
+    img{
+        max-width: 100%;
+    }
+
+
+    header:hover ~ main{
+        filter:none;
+        transform: none;
+        opacity: 1;
+    }
+
+    header:hover ~ footer{
+        filter:none;
+        opacity: 1;
+    }
+
+    .navbar-block{
+        opacity: 1;
+        max-height: 5rem;
+        min-width: 5rem;
+        flex: 1;
+
+        padding: 0rem;
+        justify-content: center;
+
+    }
+    .navbar-block:hover{
+
+        border: rgba(255,255,255,1) solid;
+        transform: none;
+        filter:drop-shadow(0 0 1rem white);
+
+    }
+    .navbar-item{
+        opacity: 1;
+    }
+
+    .navbar{
+        opacity: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        
+        max-height: 15rem;
+
+        flex-wrap: wrap;
+
+
+        padding: 0;
+        
+
+    }
+
+    .flex-container-row{
+        display:block;
+
+        padding: 0;
+        margin:0;
+
+        width: 100%;
+}
+
+    .header-title{
+        display: flex;
+        justify-content: center;
+        margin: auto;
+        margin-bottom: 1rem;
+        width: 100%;
+    }
+    
+    
+        
 }
