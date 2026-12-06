@@ -394,7 +394,7 @@ footer{
     font-family: "Comic Sans MS", "Comic Sans", cursive;
 }
 
-@media screen and (max-width:800px) {
+@media screen and (max-width:700px){
     body{
         
     }
@@ -403,6 +403,8 @@ footer{
         display: flex;
         flex-direction: column;
         padding: 2rem;
+        margin:0;
+        top:0;
         
         backdrop-filter: none;
         
@@ -416,6 +418,10 @@ footer{
         max-width: 100%;
     }
 
+    header:hover{
+        padding:2rem;
+        margin:0;
+    }
 
     header:hover ~ main{
         filter:none;
@@ -480,6 +486,108 @@ footer{
         margin: auto;
         margin-bottom: 1rem;
         width: 100%;
+    }
+    
+    
+        
+}
+
+@media screen and (max-height:700px) and (max-width:950px){
+    body{
+        display: flex;
+        flex-direction: row;
+    }
+
+    header{
+
+        padding: 0.5rem;
+        margin:0;
+        top:0;
+
+        height: 100dvh;
+        
+        backdrop-filter: none;
+        
+        position: sticky;
+        
+
+    
+    }
+    
+    img{
+        max-width: 100%;
+    }
+
+    header:hover{
+        padding:2rem;
+        margin:0;
+    }
+
+    header:hover ~ main{
+        filter:none;
+        transform: none;
+        opacity: 1;
+    }
+
+    header:hover ~ footer{
+        filter:none;
+        opacity: 1;
+    }
+
+    .navbar-block{
+        opacity: 1;
+        max-height: 5rem;
+        min-width: 10rem;
+        flex: 1;
+
+        padding: 0rem;
+        justify-content: center;
+
+    }
+    .navbar-block:hover{
+
+        border: rgba(255,255,255,1) solid;
+        transform: none;
+        filter:drop-shadow(0 0 1rem white);
+
+    }
+    .navbar-item{
+        opacity: 1;
+    }
+
+    .navbar{
+        opacity: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        align-items: start;
+
+        padding: 0;
+        
+
+    }
+
+    .flex-container-row{
+        display:block;
+
+        padding: 0;
+        margin:0;
+
+        height: 100%;
+}
+
+    .header-title{
+        font-size: 1rem;
+        display: flex;
+        justify-content: left;
+        margin: auto;
+        margin-bottom: 1rem;
+        width: 100%;
+    }
+
+    footer{
+        display: none;
     }
     
     
